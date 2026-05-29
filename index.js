@@ -28,6 +28,7 @@ async function run() {
     //     app.get("/projects", async (req, res) => {});
     const db = client.db("Smahmud77-My-Website");
     const projectCollection = db.collection("Portfolio-Projects");
+    const technologyCollection = db.collection("Technology");
 
     // Get All Portfolio
     app.get("/portfolio", async (req, res) => {
@@ -43,6 +44,13 @@ async function run() {
       const query = { _id: new ObjectId(projectId) };
       const project = await projectCollection.findOne(query);
       res.send(project);
+    });
+
+    // Get All Technology Data
+    app.get("/technology", async (req, res) => {
+      const cursor = technologyCollection.find().sort({ category: 1 });
+      const result = await cursor.toArray();
+      res.send(result);
     });
 
     console.log(
